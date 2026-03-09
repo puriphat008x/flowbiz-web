@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>ติดต่อเรา - SME Support Hub</title>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <nav class="p-6 bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Flow Biz</h1>
+            <div class="space-x-6">
+                <a href="index.html" class="text-gray-600 hover:text-blue-600">หน้าแรก</a>
+                <a href="services.html" class="text-gray-600 hover:text-blue-600">บริการของเรา</a>
+                <a href="contact.html" class="text-blue-600 font-bold">ติดต่อเรา</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-16 max-w-lg mx-auto px-6">
+        <div class="bg-white p-8 rounded-2xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-center">เริ่มสร้างอิสรภาพให้ธุรกิจ</h2>
+            <form class="space-y-4">
+                <input type="text" placeholder="ชื่อ-นามสกุล" class="w-full p-3 border rounded-lg">
+                <input type="email" placeholder="อีเมล" class="w-full p-3 border rounded-lg">
+                <textarea placeholder="รายละเอียดที่คุณต้องการปรึกษา" class="w-full p-3 border rounded-lg" rows="4"></textarea>
+                <button type="button" onclick="alert('ส่งข้อมูลเรียบร้อยแล้ว!')" class="w-full bg-blue-600 text-white p-3 rounded-lg font-bold hover:bg-blue-700">ส่งข้อมูล</button>
+            </form>
+        </div>
+    </main>
+
+    <a href="https://line.me/ti/p/yourlink" target="_blank" class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-xl hover:bg-green-600 transition z-50">แชทกับเรา</a>
+    <button onclick="toggleChat()" class="fixed bottom-6 right-6 bg-blue-600 text-white p-4 rounded-full shadow-xl hover:bg-blue-700 transition z-50">
+    💬 แชทกับ AI Co-Pilot
+</button>
+
+<div id="chatWindow" class="hidden fixed bottom-24 right-6 w-80 bg-white border border-gray-200 rounded-2xl shadow-2xl z-50 overflow-hidden">
+    <div class="bg-blue-900 text-white p-4 font-bold flex justify-between">
+        <span>AI Co-Pilot</span>
+        <button onclick="toggleChat()">✕</button>
+    </div>
+    <div id="chatBox" class="p-4 h-64 overflow-y-auto space-y-2 bg-gray-50">
+        <p class="text-sm text-gray-600">สวัสดีครับ! มีอะไรให้ผมช่วยดูแลธุรกิจของคุณวันนี้ไหมครับ?</p>
+    </div>
+    <div class="p-2 border-t flex">
+        <input type="text" id="userInput" placeholder="พิมพ์ข้อความ..." class="w-full p-2 border rounded text-sm">
+        <button onclick="sendMessage()" class="bg-blue-600 text-white px-3 ml-2 rounded text-sm">ส่ง</button>
+    </div>
+</div>
+
+<script>
+    function toggleChat() {
+        document.getElementById('chatWindow').classList.toggle('hidden');
+    }
+
+    function sendMessage() {
+        let input = document.getElementById('userInput');
+        let chatBox = document.getElementById('chatBox');
+        if (input.value.trim() === "") return;
+
+        // เพิ่มข้อความผู้ใช้
+        chatBox.innerHTML += `<p class="text-right text-sm text-blue-900 font-bold">คุณ: ${input.value}</p>`;
+        
+        // ตอบกลับอัตโนมัติ
+        let userText = input.value.toLowerCase();
+        let reply = "ขออภัยครับ ระบบวิเคราะห์ข้อมูลไม่พบคำตอบนั้น คุณต้องการให้ผมเชื่อมต่อไปยังทีมผู้เชี่ยวชาญไหมครับ?";
+        
+        if (userText.includes("ราคา")) reply = "บริการของเราเริ่มต้นที่ 990 บาท/เดือนครับ สนใจทดลองใช้ฟรีไหมครับ?";
+        if (userText.includes("สวัสดี")) reply = "สวัสดีครับ! สนใจปรึกษาเรื่องการจัดการสต็อกหรือบัญชีดีครับ?";
+        if (userText.includes("สต็อก")) reply = "ระบบของเราจัดการสต็อกแบบ Real-time ครับ คุณต้องการดูตัวอย่างการวิเคราะห์ไหมครับ?";
+
+        setTimeout(() => {
+            chatBox.innerHTML += `<p class="text-left text-sm text-gray-700 bg-white p-2 rounded">AI: ${reply}</p>`;
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }, 500);
+
+        input.value = "";
+    }
+</script>
+</body>
+</html>
